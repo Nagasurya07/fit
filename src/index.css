@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    background: #0f1117;
+    color: #d1d5db;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(180, 156, 120, 0.25);
+    color: white;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Global custom cursor helper - toggled by JS */
+.custom-cursor-hidden {
+  cursor: none !important;
+}
+
+.dumbbell-cursor {
+  pointer-events: none;
+  transition: transform 0.12s linear;
+  will-change: transform, opacity;
+}
+
+.dumbbell-cursor svg {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+}
+
+/* Spark effect inside cursor */
+.dumbbell-spark {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.dumbbell-spark span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff8e0, #ffd37a 60%);
+  opacity: 0;
+  transform-origin: center center;
+  animation: sparkAnim 620ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@keyframes sparkAnim {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(0.1);
+  }
+}
+
+.dumbbell-cursor.active {
+  transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1.08);
+  transition: transform 120ms ease-out;
+}
+
+/* Force-hide native cursor globally so only custom dumbbell cursor is visible */
+html,
+body,
+* {
+  cursor: none !important;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Sora", sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(180, 156, 120, 0.06);
+  }
+  to {
+    box-shadow: 0 0 40px rgba(180, 156, 120, 0.12);
+  }
+}
